@@ -4,7 +4,7 @@ resource "aws_security_group" "ec2" {
   vpc_id      = aws_vpc.kaamsetu.id
 
   ingress {
-    description = "HTTP ingress for Let's Encrypt ACME and local health"
+    description = "HTTP ingress for ACME TLS challenge and local health"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
