@@ -1,0 +1,36 @@
+# Dependencies & builds
+node_modules/
+build/
+dist/
+.vercel/
+.cache-home/
+npm-debug.log*
+yarn-debug.log*
+
+# Secrets & local state
+.env
+.env.*
+!.env.example
+login-app-backend/.env
+login-app-backend/.env.*
+!login-app-backend/.env.example
+login-app-backend/local-db.json
+login-app-backend/uploads/*
+!login-app-backend/uploads/.gitkeep
+
+# Large ML/SQLite artifacts hosted in private S3 (downloaded on EC2 boot)
+login-app-backend/knowledge/*.db
+login-app-backend/knowledge/artifacts/
+__pycache__/
+*.pyc
+
+# Terraform state & sensitive vars
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/*.tfvars
+infra/terraform/*.pem
+*.pem
+*.key
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="16" fill="#F5FAFE"/>
+  <rect x="60" y="36" width="520" height="288" rx="14" fill="#ffffff" stroke="#c7d9f8" stroke-width="2"/>
+  <rect x="130" y="80" width="380" height="130" rx="14" fill="#E6F0FF" stroke="#0F1B4C" stroke-width="4"/>
+  <rect x="160" y="105" width="145" height="65" rx="6" fill="#ffffff" stroke="#0689FF" stroke-width="3"/>
+  <rect x="335" y="105" width="145" height="65" rx="6" fill="#ffffff" stroke="#0689FF" stroke-width="3"/>
+  <path d="M170 120 H295 M170 138 H295 M170 156 H295 M345 120 H470 M345 138 H470 M345 156 H470" stroke="#c7d9f8" stroke-width="3"/>
+  <rect x="130" y="235" width="60" height="50" rx="6" fill="#0F1B4C"/>
+  <text x="205" y="264" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0F1B4C">1. Switch OFF Wall Isolator Before Lifting Panel</text>
+  <text x="175" y="294" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0689FF">2. Slide &amp; Rinse Dual Mesh Dust Filters (Shade Dry)</text>
+</svg>

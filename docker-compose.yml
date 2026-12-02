@@ -1,0 +1,42 @@
+services:
+  rag:
+    build:
+      context: ./login-app-backend/knowledge
+      dockerfile: Dockerfile.rag
+    container_name: kaamsetu-rag
+    restart: unless-stopped
+    environment:
+      - RAG_ML_HOST=0.0.0.0
+      - RAG_ML_PORT=5055
+    volumes:
+      - ./login-app-backend/knowledge/kaamsetu_knowledge.db:/app/kaamsetu_knowledge.db:ro
+      - ./login-app-backend/knowledge/artifacts:/app/artifacts:ro
+
+  api:
+    build:
+      context: .
+      dockerfile: login-app-backend/Dockerfile
+    container_name: kaamsetu-api
+    restart: unless-stopped
+    env_file:
+      - ./login-app-backend/.env
+    environment:
+      - PORT=3001
+      - RAG_ML_URL=http://rag:5055
+    depends_on:
+      - rag
+    volumes:
+      - ./login-app-backend/knowledge/kaamsetu_knowledge.db:/app/login-app-backend/knowledge/kaamsetu_knowledge.db:ro
+      - ./login-app-backend/knowledge/artifacts:/app/login-app-backend/knowledge/artifacts:ro
+      - ./login-app-backend/uploads:/app/login-app-backend/uploads
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: kaamsetu-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - api
+    volumes:
+      - ./infra/nginx/kaamsetu.conf:/etc/nginx/conf.d/default.conf:ro

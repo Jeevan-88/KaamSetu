@@ -1,0 +1,17 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+  "numpy>=2.2.4,<2.4" \
+  "scikit-learn>=1.8,<2.0" \
+  "joblib>=1.5" \
+  "faiss-cpu>=1.10"
+
+COPY rag_service.py /app/rag_service.py
+
+ENV RAG_ML_HOST=0.0.0.0
+ENV RAG_ML_PORT=5055
+
+EXPOSE 5055
+CMD ["python", "-u", "/app/rag_service.py"]

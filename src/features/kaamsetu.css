@@ -1,0 +1,763 @@
+.kaamsetu-page {
+  min-height: 100vh;
+  background-color: #E6F0FF;
+  font-family: "Poppins", sans-serif;
+  color: #000336;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+}
+
+/* Login-inspired curved white + deep blue sliding half-sidebar (in-flow on desktop/tablet so it never overlaps content) */
+.ks-half-sidebar {
+  position: relative;
+  flex-shrink: 0;
+  width: 0;
+  min-height: 100vh;
+  background: #ffffff;
+  border-right: 0 solid rgba(15, 27, 76, 0.1);
+  box-shadow: none;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-24px);
+  transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ks-half-sidebar::before {
+  content: "";
+  position: absolute;
+  width: 460px;
+  height: 460px;
+  top: -280px;
+  left: -170px;
+  border-radius: 50%;
+  background-image: linear-gradient(-45deg, #687690 90%, #0F1B4C 55%);
+  opacity: 0.13;
+  pointer-events: none;
+  transition: transform 1.2s ease-in-out;
+}
+
+.ks-half-sidebar.open {
+  width: 245px;
+  padding: 28px 18px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  border-right: 1px solid rgba(15, 27, 76, 0.1);
+  box-shadow: 8px 0 28px rgba(15, 27, 76, 0.08);
+}
+
+.ks-half-sidebar.open::before {
+  transform: translate(12px, 18px) scale(1.06);
+}
+
+.ks-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 49px;
+  color: #0F1B4C;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  background: transparent;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.ks-nav-link:hover,
+.ks-nav-link.active {
+  background: #E6F0FF;
+  border-color: #0F1B4C;
+  color: #0F1B4C;
+}
+
+.ks-profile-footer {
+  border-top: 1px solid #d5e4fb;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ks-main-stage {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 640px) {
+  .ks-half-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 240px;
+    padding: 24px 16px;
+    transform: translateX(-115%);
+    opacity: 1;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ks-half-sidebar.open {
+    width: 240px;
+    transform: translateX(0);
+  }
+}
+
+.ks-center-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 20px 44px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Staggered 3-line multilingual entrance */
+.ks-trilingual-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 780px;
+  margin: 0 auto 28px;
+}
+
+.ks-lang-line {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: ksFadeUp 0.7s ease forwards;
+  color: #000336;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ks-lang-line.line-1 { font-size: clamp(1.35rem, 2.5vw, 2rem); animation-delay: 0.1s; color: #0F1B4C; }
+.ks-lang-line.line-2 { font-size: clamp(1.15rem, 2vw, 1.55rem); animation-delay: 0.35s; color: #17275F; }
+.ks-lang-line.line-3 { font-size: clamp(1.15rem, 2vw, 1.55rem); animation-delay: 0.6s; color: #2b3e7e; }
+
+@keyframes ksFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ChatGPT-Voice style 3 blue animated dots */
+.ks-voice-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 54px;
+  padding: 0 22px;
+  margin: 6px auto 22px;
+  cursor: pointer;
+}
+
+.ks-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0F1B4C;
+  box-shadow: 0 4px 12px rgba(6, 137, 255, 0.25);
+  animation: ksIdleWave 1.6s infinite ease-in-out;
+}
+
+.ks-dot:nth-child(2) {
+  background: #0689FF;
+  animation-delay: 0.22s;
+}
+
+.ks-dot:nth-child(3) {
+  background: #17275F;
+  animation-delay: 0.44s;
+}
+
+.ks-voice-dots.speaking .ks-dot {
+  animation: ksSpeakBounce 0.75s infinite ease-in-out;
+}
+
+.ks-voice-dots.listening .ks-dot {
+  background: #0689FF;
+  animation: ksListenPulse 0.6s infinite ease-in-out;
+}
+
+.ks-voice-dots.speaking .ks-dot:nth-child(2),
+.ks-voice-dots.listening .ks-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.ks-voice-dots.speaking .ks-dot:nth-child(3),
+.ks-voice-dots.listening .ks-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes ksIdleWave {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.78; }
+  50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+}
+
+@keyframes ksSpeakBounce {
+  0%, 100% { transform: scaleY(0.85) translateY(0); }
+  50% { transform: scaleY(1.45) scaleX(1.1) translateY(-9px); }
+}
+
+@keyframes ksListenPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 137, 255, 0.45); }
+  50% { transform: scale(1.32); box-shadow: 0 0 0 10px rgba(6, 137, 255, 0); }
+}
+
+/* Transparent oval outline pills & chat input */
+.ks-pill-choice {
+  background: transparent;
+  color: #0F1B4C;
+  border: 2px solid #0F1B4C;
+  border-radius: 55px;
+  padding: 11px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ks-pill-choice:hover,
+.ks-pill-choice.active {
+  background: #0F1B4C;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 27, 76, 0.16);
+}
+
+.ks-oval-chat {
+  width: 100%;
+  max-width: 640px;
+  margin: 18px auto 0;
+  background: transparent;
+  border: 2px solid #0F1B4C;
+  border-radius: 999px;
+  padding: 6px 10px 6px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.ks-oval-chat:focus-within {
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 24px rgba(15, 27, 76, 0.12);
+}
+
+.ks-oval-chat input,
+.ks-oval-chat input[type="text"] {
+  flex: 1;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  margin: 0 !important;
+  padding: 8px 4px !important;
+  color: #0F1B4C;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  min-width: 0;
+}
+
+.ks-oval-chat input::placeholder {
+  color: #5A6473;
+}
+
+.ks-oval-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid #0F1B4C;
+  background: transparent;
+  color: #0F1B4C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.ks-oval-icon-btn.solid,
+.ks-oval-icon-btn:hover {
+  background: #0F1B4C;
+  color: #ffffff;
+}
+
+/* Sent chat history floating softly on the left of the light blue canvas (rolling pair: max 2) */
+.ks-bg-chat-rail {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  max-width: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ks-bg-chat-bubble {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px solid rgba(15, 27, 76, 0.22);
+  color: #0F1B4C;
+  border-radius: 20px 20px 20px 6px;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: left;
+  backdrop-filter: blur(6px);
+  animation: ksFadeUp 0.28s ease-out;
+}
+
+.ks-bg-chat-bubble.ai {
+  background: rgba(230, 240, 255, 0.72);
+  border: 1.5px solid rgba(6, 137, 255, 0.45);
+  border-radius: 20px 20px 6px 20px;
+  color: #0F1B4C;
+}
+
+@media (max-width: 1420px) {
+  .ks-bg-chat-rail {
+    position: static;
+    max-width: 640px;
+    width: 100%;
+    margin: 22px auto 0;
+  }
+}
+
+/* Smooth animated blue-outline panels matching the Voice AI canvas */
+@keyframes ksPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ks-outline-panel {
+  background: rgba(255, 255, 255, 0.34);
+  border: 2px solid #0F1B4C;
+  border-radius: 28px;
+  box-shadow: 0 12px 30px rgba(15, 27, 76, 0.08);
+  backdrop-filter: blur(8px);
+  color: #0F1B4C;
+  position: relative;
+  z-index: 1;
+  animation: ksPanelEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ks-outline-subpanel {
+  background: rgba(230, 240, 255, 0.55);
+  border: 1.5px solid rgba(15, 27, 76, 0.26);
+  border-radius: 22px;
+  color: #0F1B4C;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ks-outline-subpanel:hover {
+  border-color: #0F1B4C;
+}
+
+.ks-oval-input {
+  background: rgba(255, 255, 255, 0.44);
+  border: 2px solid #0F1B4C;
+  border-radius: 999px;
+  padding: 11px 18px;
+  font-family: "Poppins", sans-serif;
+  color: #0F1B4C;
+  font-size: 14px;
+  font-weight: 500;
+  width: 100%;
+  outline: none;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ks-oval-input:focus {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 18px rgba(15, 27, 76, 0.12);
+}
+
+.ks-oval-textarea {
+  background: rgba(255, 255, 255, 0.44);
+  border: 2px solid #0F1B4C;
+  border-radius: 22px;
+  padding: 12px 18px;
+  font-family: "Poppins", sans-serif;
+  color: #0F1B4C;
+  font-size: 14px;
+  font-weight: 500;
+  width: 100%;
+  outline: none;
+  resize: vertical;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ks-oval-textarea:focus {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 18px rgba(15, 27, 76, 0.12);
+}
+
+/* Shared cards & step boxes for DIY / Reverse-Bid stages */
+.kaamsetu-card {
+  background: rgba(255, 255, 255, 0.36);
+  border-radius: 28px;
+  box-shadow: 0 10px 28px rgba(15, 27, 76, 0.08);
+  border: 2px solid #0F1B4C;
+  backdrop-filter: blur(8px);
+  position: relative;
+  z-index: 1;
+}
+
+.kaamsetu-pill-input {
+  background: rgba(255, 255, 255, 0.44);
+  border-radius: 999px;
+  padding: 12px 20px;
+  border: 2px solid #0F1B4C;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  font-family: "Poppins", sans-serif;
+  color: #0F1B4C;
+  font-weight: 500;
+  width: 100%;
+  outline: none;
+}
+
+.kaamsetu-pill-input:focus {
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 18px rgba(15, 27, 76, 0.12);
+}
+
+.kaamsetu-textarea {
+  background: rgba(255, 255, 255, 0.44);
+  border-radius: 22px;
+  padding: 14px 18px;
+  border: 2px solid #0F1B4C;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  font-family: "Poppins", sans-serif;
+  color: #0F1B4C;
+  font-weight: 500;
+  width: 100%;
+  outline: none;
+  resize: vertical;
+}
+
+.kaamsetu-textarea:focus {
+  background-color: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 6px 18px rgba(15, 27, 76, 0.12);
+}
+
+.kaamsetu-btn-primary {
+  background-color: #0F1B4C;
+  color: #ffffff;
+  border: 2px solid #0F1B4C;
+  border-radius: 49px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kaamsetu-btn-primary:hover:not(:disabled) {
+  background-color: transparent;
+  color: #0F1B4C;
+}
+
+.kaamsetu-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.kaamsetu-btn-outline {
+  background-color: transparent;
+  color: #0F1B4C;
+  border: 2px solid #0F1B4C;
+  border-radius: 49px;
+  padding: 9px 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.kaamsetu-btn-outline:hover {
+  background-color: #0F1B4C;
+  color: #ffffff;
+}
+
+.kaamsetu-chip {
+  background: transparent;
+  color: #0F1B4C;
+  border: 1.5px solid #0F1B4C;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.kaamsetu-chip:hover {
+  background: #0F1B4C;
+  color: #ffffff;
+  border-color: #0F1B4C;
+}
+
+.kaamsetu-step-box {
+  background: #F5FAFE;
+  border: 1px solid #d5e4fb;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.kaamsetu-3d-stage {
+  perspective: 900px;
+  background: linear-gradient(135deg, #E6F0FF 0%, #F5FAFE 100%);
+  border: 1px solid #c7d9f8;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.kaamsetu-3d-stack {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kaamsetu-3d-layer {
+  background: #ffffff;
+  border: 2px solid #d5e4fb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  transition: all 0.25s ease;
+}
+
+.kaamsetu-3d-layer.active {
+  border-color: #0F1B4C;
+  background: #0F1B4C;
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(15, 27, 76, 0.18);
+  transform: translateZ(18px) scale(1.02);
+}
+
+.kaamsetu-badge-certified {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #E6F0FF;
+  color: #0F1B4C;
+  border: 1px solid #0689FF;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Curved Live Camera Overlay (ChatGPT-mobile inspired in KaamSetu navy palette) */
+.ks-camera-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(15, 27, 76, 0.84);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: ksFadeUp 0.28s ease-out;
+}
+
+.ks-camera-frame {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ks-camera-icon-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.ks-camera-icon-pill:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ks-camera-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 74vh;
+  background: #070e28;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 2px solid rgba(230, 240, 255, 0.35);
+  box-shadow: 0 22px 48px rgba(0, 3, 54, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ks-camera-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  z-index: 6;
+  animation: ksFlash 0.18s ease-out forwards;
+}
+
+@keyframes ksFlash {
+  from { opacity: 0.9; }
+  to { opacity: 0; }
+}
+
+.ks-camera-wait-pill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  background: #E6F0FF;
+  color: #0F1B4C;
+  border: 1.5px solid #0F1B4C;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.ks-camera-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 4;
+}
+
+.ks-camera-shutter {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.ks-camera-shutter:active {
+  transform: scale(0.92);
+}
+
+.ks-camera-shutter-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ffffff;
+  display: block;
+}
+
+/* Secondary Collapsible Checklist Corner Widget (kept out of the way of minimal stage) */
+.ks-checklist-corner {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 25;
+  max-width: 300px;
+}
+
+.ks-checklist-drawer {
+  background: #ffffff;
+  border: 1.5px solid #0F1B4C;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: 0 12px 30px rgba(15, 27, 76, 0.16);
+}
+
+.ks-lang-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto 14px;
+}
+
+.ks-target-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ksTargetPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ksTargetPulse {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.1);
+  }
+}

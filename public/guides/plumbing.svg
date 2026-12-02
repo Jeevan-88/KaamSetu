@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="16" fill="#F5FAFE"/>
+  <rect x="60" y="36" width="520" height="288" rx="14" fill="#ffffff" stroke="#c7d9f8" stroke-width="2"/>
+  <!-- Sink basin -->
+  <path d="M160 80 H480 L455 135 H185 Z" fill="#E6F0FF" stroke="#0F1B4C" stroke-width="4"/>
+  <rect x="295" y="135" width="50" height="55" fill="#d5e4fb" stroke="#0F1B4C" stroke-width="3"/>
+  <!-- P-Trap U-bend -->
+  <path d="M300 190 V245 C300 280, 395 280, 395 235 V215 H470" fill="none" stroke="#0F1B4C" stroke-width="14" stroke-linecap="round"/>
+  <path d="M300 190 V245 C300 280, 395 280, 395 235 V215 H470" fill="none" stroke="#E6F0FF" stroke-width="8" stroke-linecap="round"/>
+  <!-- Slip nuts & washer highlight -->
+  <rect x="288" y="184" width="64" height="14" rx="4" fill="#0689FF"/>
+  <rect x="364" y="218" width="62" height="14" rx="4" fill="#0689FF"/>
+  <!-- Angle shutoff valve -->
+  <circle cx="155" cy="235" r="20" fill="#0F1B4C"/>
+  <path d="M135 235 H175 M155 215 V255" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bucket -->
+  <path d="M265 285 H355 L345 315 H275 Z" fill="#E6F0FF" stroke="#0F1B4C" stroke-width="3"/>
+  <!-- Labels -->
+  <text x="85" y="205" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0F1B4C">1. Shut Angle Valve</text>
+  <text x="360" y="175" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0689FF">2. Inspect Slip Nut &amp; Washer</text>
+  <text x="370" y="302" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0F1B4C">3. Bucket Under P-Trap</text>
+</svg>

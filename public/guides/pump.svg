@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="16" fill="#F5FAFE"/>
+  <rect x="60" y="36" width="520" height="288" rx="14" fill="#ffffff" stroke="#c7d9f8" stroke-width="2"/>
+  <rect x="170" y="160" width="170" height="100" rx="12" fill="#0F1B4C"/>
+  <circle cx="385" cy="210" r="52" fill="#E6F0FF" stroke="#0F1B4C" stroke-width="4"/>
+  <rect x="372" y="130" width="26" height="28" rx="4" fill="#0689FF"/>
+  <path d="M368 95 L385 128 L402 95 Z" fill="#0689FF"/>
+  <text x="145" y="120" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0F1B4C">1. Turn OFF Motor Starter</text>
+  <text x="415" y="115" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0689FF">2. Open Brass Priming Plug &amp; Fill Water</text>
+  <text x="175" y="295" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0F1B4C">3. Purge Air Pockets &amp; Check Foot Valve</text>
+</svg>

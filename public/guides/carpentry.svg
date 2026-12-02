@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" rx="16" fill="#F5FAFE"/>
+  <rect x="60" y="36" width="520" height="288" rx="14" fill="#ffffff" stroke="#c7d9f8" stroke-width="2"/>
+  <rect x="140" y="70" width="80" height="220" fill="#E6F0FF" stroke="#0F1B4C" stroke-width="4"/>
+  <rect x="220" y="70" width="230" height="220" fill="#ffffff" stroke="#0F1B4C" stroke-width="4"/>
+  <rect x="195" y="110" width="60" height="26" rx="4" fill="#0689FF"/>
+  <rect x="195" y="210" width="60" height="26" rx="4" fill="#0689FF"/>
+  <path d="M315 290 L345 270 L345 290 Z" fill="#0F1B4C"/>
+  <text x="275" y="128" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0F1B4C">1. Reinforce Screw Holes</text>
+  <text x="275" y="228" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0F1B4C">2. Align Hinge Tension</text>
+  <text x="355" y="284" font-family="Poppins, sans-serif" font-size="13" font-weight="700" fill="#0689FF">3. Wedge Door Weight</text>
+</svg>

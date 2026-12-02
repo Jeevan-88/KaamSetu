@@ -1,0 +1,92 @@
+name: KaamSetu CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  backend-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install backend dependencies
+        working-directory: login-app-backend
+        run: npm install --no-audit --no-fund
+
+      - name: Verify backend module syntax
+        run: |
+          node -c login-app-backend/server.js
+          node -c login-app-backend/localDb.js
+          node -c login-app-backend/coopRoutes.js
+          node -c login-app-backend/agent/conversationAgent.js
+          node -c login-app-backend/db/rdsMysqlSync.js
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build KaamSetu production bundle
+        env:
+          CI: 'false'
+          REACT_APP_API_URL: ${{ secrets.KAAMSETU_API_URL }}
+        run: npm run build
+
+  deploy-ec2-backend:
+    needs: [backend-verify, frontend-build]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy backend stack to AWS EC2 over SSH
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/id_kaamsetu
+          chmod 600 ~/.ssh/id_kaamsetu
+          ssh -i ~/.ssh/id_kaamsetu -o StrictHostKeyChecking=no -o ConnectTimeout=20 ec2-user@"$EC2_HOST" "
+            set -e
+            cd /opt/kaamsetu
+            git fetch --all
+            git reset --hard origin/main
+            docker compose up -d --build
+            sleep 10
+            curl -fsS http://127.0.0.1/api/health
+          "
+
+  deploy-vercel-frontend:
+    needs: [deploy-ec2-backend]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy production frontend to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          KAAMSETU_API_URL: ${{ secrets.KAAMSETU_API_URL }}
+        run: |
+          npx --yes vercel@latest deploy --prod --yes \
+            --token="$VERCEL_TOKEN" \
+            --build-env CI=false \
+            --build-env REACT_APP_API_URL="$KAAMSETU_API_URL"
