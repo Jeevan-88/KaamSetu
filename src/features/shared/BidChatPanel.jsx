@@ -171,7 +171,7 @@ const BidChatPanel = ({ bid, role, currentUsername, currentName }) => {
                 <Typography variant="body2" sx={{ fontSize: 12.5, lineHeight: 1.35 }}>
                   {m.text}
                 </Typography>
-                {m.lat !== null && m.lat !== undefined && m.lng !== null && m.lng !== undefined && (
+                {Boolean(m.lat !== null && m.lat !== undefined && m.lng !== null && m.lng !== undefined && Number(m.lat) !== 0 && Number(m.lng) !== 0) && (
                   <a
                     href={`https://maps.google.com/?q=${m.lat},${m.lng}`}
                     target="_blank"

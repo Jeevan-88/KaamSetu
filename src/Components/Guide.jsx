@@ -160,7 +160,7 @@ const Guide = () => {
       my: 1,
     }}
   >
-    Appoinment Guides
+    Appointment Guides
   </Typography>
   <Link to="/AppGuide">
     <Box

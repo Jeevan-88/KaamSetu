@@ -187,7 +187,7 @@ export const Navbar = () => {
         <CustomButton
           backgroundColor="#0F1B4C"
           color="#fff"
-          buttonText="Book an Appoinment"
+          buttonText="Book an Appointment"
         />
 </Link>
 

@@ -329,7 +329,7 @@ export const FixerLiveBidsTab = ({ username }) => {
 
                 {job.assignedFixer === username && (
                   <Box sx={{ mb: 1.5 }}>
-                    {job.latitude && job.longitude && (
+                    {Boolean(job.latitude && job.longitude && Number(job.latitude) !== 0 && Number(job.longitude) !== 0) && (
                       <Box sx={{ mb: 1 }}>
                         <a
                           href={`https://maps.google.com/?q=${job.latitude},${job.longitude}`}

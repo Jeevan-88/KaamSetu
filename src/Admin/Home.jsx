@@ -81,53 +81,53 @@ function Home() {
       </div>
 
       <div className='main-cards' style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))' }}>
-        <div className='card' onClick={() => setShowServiceProvidersTable((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer' }}>
+        <div className='card' onClick={() => setShowServiceProvidersTable((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer', minWidth: 0 }}>
           <div className='card-inner'>
-            <h3>SERVICE PROVIDERS</h3>
+            <h3 style={{ color: '#0F1B4C', fontSize: 13, margin: 0 }}>SERVICE PROVIDERS</h3>
           </div>
-          <h1>{String(c.serviceProviders || 0).padStart(2, '0')}</h1>
+          <h1 style={{ color: '#0F1B4C', fontSize: 28, margin: '8px 0 0' }}>{String(c.serviceProviders || 0).padStart(2, '0')}</h1>
         </div>
 
-        <div className='card' onClick={() => setShowHomeOwnersTable((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer' }}>
+        <div className='card' onClick={() => setShowHomeOwnersTable((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer', minWidth: 0 }}>
           <div className='card-inner'>
-            <h3>HOME OWNERS</h3>
+            <h3 style={{ color: '#0F1B4C', fontSize: 13, margin: 0 }}>HOME OWNERS</h3>
           </div>
-          <h1>{String(c.homeOwners || 0).padStart(2, '0')}</h1>
+          <h1 style={{ color: '#0F1B4C', fontSize: 28, margin: '8px 0 0' }}>{String(c.homeOwners || 0).padStart(2, '0')}</h1>
         </div>
 
-        <div className='card' onClick={() => setShowRequests((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer' }}>
+        <div className='card' onClick={() => setShowRequests((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer', minWidth: 0 }}>
           <div className='card-inner'>
-            <h3>APPROVAL REQUESTS</h3>
+            <h3 style={{ color: '#0F1B4C', fontSize: 13, margin: 0 }}>APPROVAL REQUESTS</h3>
           </div>
-          <h1>{String(c.pendingApprovals || 0).padStart(2, '0')}</h1>
+          <h1 style={{ color: '#0F1B4C', fontSize: 28, margin: '8px 0 0' }}>{String(c.pendingApprovals || 0).padStart(2, '0')}</h1>
         </div>
 
-        <div className='card' onClick={() => setShowReportsTable((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer' }}>
+        <div className='card' onClick={() => setShowReportsTable((v) => !v)} style={{ backgroundColor: '#E6F0FF', color: '#0F1B4C', border: '1.5px solid #0F1B4C', cursor: 'pointer', minWidth: 0 }}>
           <div className='card-inner'>
-            <h3>APPOINTMENTS</h3>
+            <h3 style={{ color: '#0F1B4C', fontSize: 13, margin: 0 }}>APPOINTMENTS</h3>
           </div>
-          <h1>{String(c.bookings || 0).padStart(2, '0')}</h1>
+          <h1 style={{ color: '#0F1B4C', fontSize: 28, margin: '8px 0 0' }}>{String(c.bookings || 0).padStart(2, '0')}</h1>
         </div>
 
-        <div className='card' onClick={() => setShowBidsAndChats((v) => !v)} style={{ backgroundColor: '#FFFFFF', color: '#0F1B4C', border: '1.5px solid #0689FF', cursor: 'pointer' }}>
+        <div className='card' onClick={() => setShowBidsAndChats((v) => !v)} style={{ backgroundColor: '#FFFFFF', color: '#0F1B4C', border: '1.5px solid #0689FF', cursor: 'pointer', minWidth: 0 }}>
           <div className='card-inner'>
-            <h3>BIDS &amp; LIVE CHATS</h3>
+            <h3 style={{ color: '#0F1B4C', fontSize: 13, margin: 0 }}>BIDS &amp; LIVE CHATS</h3>
           </div>
-          <h1>{String(c.bidRequests || 0).padStart(2, '0')} ({c.chatMessages || 0} msgs)</h1>
+          <h1 style={{ color: '#0F1B4C', fontSize: 24, margin: '8px 0 0' }}>{String(c.bidRequests || 0).padStart(2, '0')} ({c.chatMessages || 0} msgs)</h1>
         </div>
 
-        <div className='card' onClick={() => setShowPaymentsTable((v) => !v)} style={{ backgroundColor: '#FFFFFF', color: '#0F1B4C', border: '1.5px solid #0689FF', cursor: 'pointer' }}>
+        <div className='card' onClick={() => setShowPaymentsTable((v) => !v)} style={{ backgroundColor: '#FFFFFF', color: '#0F1B4C', border: '1.5px solid #0689FF', cursor: 'pointer', minWidth: 0 }}>
           <div className='card-inner'>
-            <h3>QR PAYMENTS</h3>
+            <h3 style={{ color: '#0F1B4C', fontSize: 13, margin: 0 }}>QR PAYMENTS</h3>
           </div>
-          <h1>{String(c.transactions || 0).padStart(2, '0')}</h1>
+          <h1 style={{ color: '#0F1B4C', fontSize: 28, margin: '8px 0 0' }}>{String(c.transactions || 0).padStart(2, '0')}</h1>
         </div>
 
-        <div className='card' onClick={() => setShowWarrantyLedger((v) => !v)} style={{ backgroundColor: '#0F1B4C', color: '#FFFFFF', cursor: 'pointer' }}>
+        <div className='card' onClick={() => setShowWarrantyLedger((v) => !v)} style={{ backgroundColor: '#0F1B4C', color: '#FFFFFF', border: '1.5px solid #0F1B4C', cursor: 'pointer', minWidth: 0 }}>
           <div className='card-inner'>
-            <h3>WARRANTY POOL</h3>
+            <h3 style={{ color: '#E6F0FF', fontSize: 13, margin: 0 }}>WARRANTY POOL</h3>
           </div>
-          <h1>₹{c.warrantyPoolBalance || 0}</h1>
+          <h1 style={{ color: '#FFFFFF', fontSize: 28, margin: '8px 0 0' }}>₹{c.warrantyPoolBalance || 0}</h1>
         </div>
       </div>
 

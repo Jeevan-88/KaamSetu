@@ -43,8 +43,7 @@ const UserDashboard = () => {
   const Navigate = useNavigate();
 
   useEffect(() => {
-    const storedUsername = localStorage.getItem('u_username');
-    console.log('userdashboard user:', storedUsername);
+    const storedUsername = localStorage.getItem('u_username') || 'demo_user';
     if (storedUsername) {
       // Use the stored username to fetch user data
       const apiUrl = `${API_BASE_URL}/user-profile-data?u_username=${storedUsername}`;
@@ -318,7 +317,7 @@ const UserDashboard = () => {
                     </div>
                     <div class="profile-usertitle">
                       <div class="profile-usertitle-name">
-                        <h2>{`${serviceProviderData.firstName} ${serviceProviderData.lastName}`}</h2>
+                        <h2>{`${serviceProviderData.firstName || 'KaamSetu'} ${serviceProviderData.lastName || 'Member'}`}</h2>
                       </div>
                      
                       {renderProgressBar()}
@@ -776,7 +775,7 @@ const UserDashboard = () => {
                   )}
                   {activeTab === 'coop' && (
                     <div className="tab-pane" id="coop">
-                      <CustomerBidsAndWarrantyTab u_username={u_username || localStorage.getItem('u_username')} />
+                      <CustomerBidsAndWarrantyTab u_username={u_username || localStorage.getItem('u_username') || 'demo_user'} />
                     </div>
                   )}
                 </div>

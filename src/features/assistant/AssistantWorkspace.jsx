@@ -1805,7 +1805,7 @@ const AssistantWorkspace = () => {
                                 <Typography variant="caption" color="#17275F" display="block" sx={{ mb: 1.2 }}>
                                   {offer.note}
                                 </Typography>
-                                {job.status !== 'accepted' && job.status !== 'paid' && (
+                                {!['accepted', 'work_done', 'paid'].includes(job.status) && (
                                   <button
                                     type="button"
                                     className="ks-pill-choice active"
