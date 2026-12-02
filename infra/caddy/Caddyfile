@@ -1,0 +1,13 @@
+{$KAAMSETU_DOMAIN} {
+	encode gzip
+	reverse_proxy api:3001
+}
+
+http:// {
+	handle /api/health {
+		reverse_proxy api:3001
+	}
+	handle {
+		redir https://{$KAAMSETU_DOMAIN}{uri} 308
+	}
+}

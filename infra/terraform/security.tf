@@ -4,9 +4,17 @@ resource "aws_security_group" "ec2" {
   vpc_id      = aws_vpc.kaamsetu.id
 
   ingress {
-    description = "HTTP ingress for Nginx & CloudFront origin"
+    description = "HTTP ingress for Let's Encrypt ACME and local health"
     from_port   = 80
     to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "HTTPS ingress for KaamSetu API and Socket.io (Caddy TLS)"
+    from_port   = 443
+    to_port     = 443
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }

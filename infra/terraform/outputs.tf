@@ -22,10 +22,10 @@ output "ec2_public_dns" {
   value = aws_eip.backend.public_dns
 }
 
-output "cloudfront_domain" {
-  value = aws_cloudfront_distribution.api.domain_name
+output "api_tls_domain" {
+  value = "${replace(aws_eip.backend.public_ip, ".", "-")}.sslip.io"
 }
 
 output "backend_https_url" {
-  value = "https://${aws_cloudfront_distribution.api.domain_name}"
+  value = "https://${replace(aws_eip.backend.public_ip, ".", "-")}.sslip.io"
 }

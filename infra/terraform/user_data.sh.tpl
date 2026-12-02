@@ -37,9 +37,17 @@ chown -R ec2-user:ec2-user /opt/kaamsetu
 mkdir -p /opt/kaamsetu/login-app-backend/knowledge/artifacts
 aws s3 cp "s3://${s3_bucket}/knowledge/" /opt/kaamsetu/login-app-backend/knowledge/ --recursive --region "${aws_region}"
 
-# 5. Write runtime .env (kept strictly outside Git)
-cat <<'ENVEOF' > /opt/kaamsetu/login-app-backend/.env
+# 5. Detect public IP via IMDSv2 and write runtime .env (kept strictly outside Git)
+IMDS_TOKEN=$(curl -sS -X PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 60" || true)
+PUB_IP=$(curl -sS -H "X-aws-ec2-metadata-token: $IMDS_TOKEN" "http://169.254.169.254/latest/meta-data/public-ipv4" || true)
+TLS_DOMAIN=""
+if [ -n "$PUB_IP" ]; then
+  TLS_DOMAIN="$(echo "$PUB_IP" | tr '.' '-').sslip.io"
+fi
+
+cat <<ENVEOF > /opt/kaamsetu/login-app-backend/.env
 PORT=3001
+KAAMSETU_DOMAIN=$TLS_DOMAIN
 CLIENT_ORIGIN=${client_origins}
 GEMINI_API_KEY=${gemini_api_key}
 OLLAMA_HOST=http://127.0.0.1:11434
