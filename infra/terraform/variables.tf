@@ -63,5 +63,5 @@ variable "razorpay_webhook_secret" {
 
 variable "client_origins" {
   type    = string
-  default = "https://kaamsetu.vercel.app,http://localhost:3000"
+  default = "https://kaamsetu-tau.vercel.app,https://kaamsetu-jeevan-88s-projects.vercel.app,http://localhost:3000"
 }

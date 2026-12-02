@@ -1,0 +1,9 @@
+login-app-backend/
+infra/
+.git/
+docker-compose.yml
+.cache-home/
+build/
+node_modules/
+*.pem
+*.log

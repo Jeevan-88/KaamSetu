@@ -67,7 +67,7 @@ jobs:
             cd /opt/kaamsetu
             git fetch --all
             git reset --hard origin/main
-            docker compose up -d --build
+            sudo docker compose up -d --build
             sleep 10
             curl -fsS http://127.0.0.1/api/health
           "

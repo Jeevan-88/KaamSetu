@@ -35,3 +35,6 @@ infra/terraform/*.pem
 *.key
 .DS_Store
 Thumbs.db
+
+.vercel
+.env*
